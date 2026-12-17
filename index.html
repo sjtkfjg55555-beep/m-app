@@ -1,0 +1,107 @@
+<!doctype html><html lang="ar" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>مصاريفي</title>
+<style>
+:root{--bg:#F2F5F1;--ink:#0F1F19;--muted:#6C7C74;--card:#fff;--line:#E3EAE4;--green:#0E7C5A;--green2:#0A5C43;--gs:#E6F3EC;--red:#B42318;--rs:#FBEBE8}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Sans Arabic',system-ui,-apple-system,'Segoe UI',sans-serif;padding:14px 12px 90px}
+.top{display:flex;justify-content:space-between;align-items:center;margin:2px 2px 12px}
+.top h1{font-size:20px;margin:0}
+.top .m{font-size:12px;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:99px;padding:5px 10px}
+.hero{background:linear-gradient(160deg,#0E7C5A,#0A5741);color:#fff;border-radius:20px;padding:16px 18px;margin-bottom:12px}
+.hero .lab{font-size:12px;opacity:.85}
+.hero .big{font-size:32px;font-weight:700;letter-spacing:-1px;line-height:1.15;margin:2px 0 10px;font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate;text-align:right}
+.hero .split{display:flex;gap:10px;border-top:1px solid rgba(255,255,255,.22);padding-top:10px}
+.hero .split div{flex:1}.hero .split b{display:block;font-size:15px;font-variant-numeric:tabular-nums}
+.hero .split span{font-size:11px;opacity:.8}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}
+.card h3{margin:0 0 10px;font-size:14px}
+label{display:block;font-size:11.5px;color:var(--muted);margin:0 0 4px}
+input,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:12px;font:inherit;font-size:14px;background:#FAFCFA;color:var(--ink)}
+.row2{display:flex;gap:8px}.row2>div{flex:1}
+button{font:inherit;border:0;border-radius:12px;padding:12px;background:var(--green);color:#fff;font-weight:600;font-size:14px;width:100%}
+button.ghost{background:#fff;color:var(--green2);border:1px solid var(--line)}
+.seg{display:flex;gap:6px;margin:8px 0}
+.seg div{flex:1;text-align:center;padding:9px;border:1px solid var(--line);border-radius:12px;font-size:12.5px;background:#fff;color:var(--muted)}
+.seg div.on{background:var(--rs);border-color:#F2C9C3;color:var(--red);font-weight:700}
+.seg div.on.in{background:var(--gs);border-color:#CFE6DA;color:var(--green2)}
+.item{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border:0}
+.ic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:12px;font-weight:700;flex:0 0 auto}
+.ic.out{background:var(--rs);color:var(--red)}.ic.in{background:var(--gs);color:var(--green)}
+.item .t{flex:1;min-width:0}.item .t b{display:block;font-size:13px}
+.item .t span{font-size:10.5px;color:var(--muted)}
+.amt{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;direction:ltr;white-space:nowrap}
+.neg{color:var(--red)}.pos{color:var(--green)}
+.acct{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}
+.acct:last-child{border:0}
+.acct .b{font-weight:700;font-variant-numeric:tabular-nums;direction:ltr}
+.bar{position:fixed;bottom:0;right:0;left:0;background:#fff;border-top:1px solid var(--line);display:flex;gap:8px;padding:10px 12px}
+.bar button{flex:1}
+.bar a{flex:1;text-align:center;padding:12px;border-radius:12px;background:#9A7410;color:#fff;text-decoration:none;font-weight:600;font-size:14px}
+.mut{color:var(--muted);font-size:11.5px}
+</style></head><body>
+<div class="top"><h1>مصاريفي</h1><div class="m" id="month">—</div></div>
+
+<div class="hero">
+  <div class="lab">صافي الشهر</div>
+  <div class="big" id="net">0</div>
+  <div class="split">
+    <div><span>داخل</span><b id="tin">0</b></div>
+    <div><span>خارج</span><b id="tout">0</b></div>
+  </div>
+</div>
+
+<div class="card">
+  <h3>إضافة</h3>
+  <div class="row2">
+    <div><label>الحساب</label><input id="acc" list="accl" placeholder="أحمد / بني زيد / رحلة أسيوط"><datalist id="accl"></datalist></div>
+    <div style="max-width:110px"><label>المبلغ</label><input id="amt" inputmode="decimal" placeholder="0"></div>
+  </div>
+  <div style="margin-top:8px"><label>البيان</label><input id="desc" placeholder="محارة / فطار / تحصيل أقساط"></div>
+  <div class="seg"><div id="segOut" class="on" onclick="setDir('out')">مصروف</div><div id="segIn" onclick="setDir('in')">تحصيل</div></div>
+  <button onclick="add()">سجّل</button>
+</div>
+
+<div class="card"><h3>الحسابات</h3><div id="accounts"><div class="mut">…</div></div></div>
+<div class="card"><h3>آخر الحركات</h3><div id="entries"><div class="mut">…</div></div></div>
+
+<div class="bar">
+  <button class="ghost" onclick="load()">تحديث</button>
+  <a id="exp" href="#">تصدير اكسل</a>
+</div>
+
+<script>
+const API='https://vlauwjwozdaoubprfyic.supabase.co/functions/v1/masarify';
+const K=(location.hash.match(/k=([a-f0-9]+)/)||[])[1]||"";
+if(!K){document.body.innerHTML='<div style="padding:48px 24px;text-align:center;font-family:system-ui;color:#0F1F19"><h2>مصاريفي</h2><p style="color:#6C7C74">افتح اللينك الكامل اللي فيه الكود (بعد علامة #).</p></div>';}
+let DIR='out';
+function setDir(d){DIR=d;document.getElementById('segOut').className=d==='out'?'on':'';
+ document.getElementById('segIn').className=d==='in'?'on in':'';}
+function money(n){return Number(n||0).toLocaleString('en-US',{maximumFractionDigits:2})}
+function el(id){return document.getElementById(id)}
+async function load(){
+  const r=await fetch(API+'/api/bootstrap?k='+encodeURIComponent(K));
+  const d=await r.json();
+  el('month').textContent=d.month_label;
+  el('net').textContent=(d.summary.net>=0?'+':'')+money(d.summary.net);
+  el('tin').textContent=money(d.summary.in);
+  el('tout').textContent=money(d.summary.out);
+  el('exp').href=API+'/export.xlsx?k='+encodeURIComponent(K)+'&month='+d.month;
+  el('accl').innerHTML=d.accounts.map(a=>'<option value="'+a.name+'">').join('');
+  el('accounts').innerHTML=d.accounts.length?d.accounts.map(a=>
+    '<div class="acct"><span>'+a.name+' <span class="mut">'+a.kind_ar+'</span></span><span class="b '+(a.balance>=0?'pos':'neg')+'">'+(a.balance>=0?'+':'')+money(a.balance)+'</span></div>').join(''):'<div class="mut">مفيش حسابات لسه</div>';
+  el('entries').innerHTML=d.entries.length?d.entries.map(e=>
+    '<div class="item"><div class="ic '+e.direction+'">'+(e.direction==='in'?'د':'خ')+'</div><div class="t"><b>'+e.description+'</b><span>'+e.account+' · '+e.day+' '+e.time+'</span></div><div class="amt '+(e.direction==='in'?'pos':'neg')+'">'+(e.direction==='in'?'+':'-')+money(e.amount)+'</div></div>').join(''):'<div class="mut">لسه مفيش حركات</div>';
+}
+async function add(){
+  const acc=el('acc').value.trim(), amt=el('amt').value.trim(), desc=el('desc').value.trim();
+  if(!acc||!amt){alert('الحساب والمبلغ مطلوبين');return}
+  const r=await fetch(API+'/api/entry?k='+encodeURIComponent(K),{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({account:acc,amount:parseFloat(amt),description:desc,direction:DIR})});
+  if(!r.ok){alert('حصلت مشكلة');return}
+  el('amt').value='';el('desc').value='';load();
+}
+load();
+</script></body></html>
