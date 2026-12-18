@@ -56,10 +56,10 @@ button.ghost{background:#fff;color:var(--green2);border:1px solid var(--line)}
 <div class="card">
   <h3>إضافة</h3>
   <div class="row2">
-    <div><label>الحساب</label><input id="acc" list="accl" placeholder="أحمد / بني زيد / رحلة أسيوط"><datalist id="accl"></datalist></div>
+    <div><label>الحساب</label><input id="acc" list="accl" placeholder="اسم الحساب"><datalist id="accl"></datalist></div>
     <div style="max-width:110px"><label>المبلغ</label><input id="amt" inputmode="decimal" placeholder="0"></div>
   </div>
-  <div style="margin-top:8px"><label>البيان</label><input id="desc" placeholder="محارة / فطار / تحصيل أقساط"></div>
+  <div style="margin-top:8px"><label>البيان</label><input id="desc" placeholder="البيان"></div>
   <div class="seg"><div id="segOut" class="on" onclick="setDir('out')">مصروف</div><div id="segIn" onclick="setDir('in')">تحصيل</div></div>
   <button onclick="add()">سجّل</button>
 </div>
